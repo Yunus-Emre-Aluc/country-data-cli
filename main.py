@@ -4,48 +4,48 @@ import json
 FILE_NAME="countries.json"
 
 while True:
-    print("1-Devam\n2-Cikis")
-    secim=int(input("Secimini yap:"))
+    print("1-Continue\n2-Exit")
+    choice=int(input("Enter your choice:"))
 
-    if secim==1:
+    if choice==1:
         with open(FILE_NAME,"r",encoding="utf-8") as file:
             new_data=json.load(file)
 
-        ulke=input("Ulke gir:")
-        api_url=f"https://restcountries.com/v3.1/name/{ulke}"
+        country=input("Enter country:")
+        api_url=f"https://restcountries.com/v3.1/name/{country}"
 
         result=requests.get(api_url)
         result=result.json()
 
         if not result:
-            print("Ulke bulunamadi..Tekrar dene...")
+            print("Country not found.. Try again...")
             continue
 
-        baskent=result[0]["capital"][0]
-        nufus=result[0]["population"]
-        dil=list(result[0]["languages"].values())
-        para_birimi=list(result[0]["currencies"].keys())[0]
-        bolge=result[0]["region"]
-        bayrak=result[0]["flags"]["png"]
+        capital=result[0]["capital"][0]
+        population=result[0]["population"]
+        language=list(result[0]["languages"].values())
+        currency=list(result[0]["currencies"].keys())[0]
+        region=result[0]["region"]
+        flag=result[0]["flags"]["png"]
 
         print(f"""
-Ulke:{ulke}
-Baskent:{baskent}
-Nufus:{nufus}
-Dil:{dil}
-Para birimi:{para_birimi}
-Bolge:{bolge}
-Bayrak:{bayrak}
+Country:{country}
+Capital:{capital}
+Population:{population}
+Language:{language}
+Currency:{currency}
+Region:{region}
+Flag:{flag}
 """)
 
         data={
-            "ulke adi":ulke,
-            "baskent":baskent,
-            "nufus":nufus,
-            "dil":dil,
-            "para birimi":para_birimi,
-            "bolge":bolge,
-            "bayrak":bayrak
+            "country name":country,
+            "capital":capital,
+            "population":population,
+            "language":language,
+            "currency":currency,
+            "region":region,
+            "flag":flag
         }
 
         new_data.append(data)
@@ -53,9 +53,9 @@ Bayrak:{bayrak}
         with open(FILE_NAME,"w",encoding="utf-8") as file:
             json.dump(new_data,file,ensure_ascii=False,indent=4)
 
-    elif secim==2:
-        print("Cikis yapiliyor...")
+    elif choice==2:
+        print("Exiting...")
         break
     else:
-        print("Yanlis tercih...Tekrar dene...")
+        print("Invalid choice... Try again...")
         continue

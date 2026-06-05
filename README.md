@@ -1,26 +1,28 @@
-🌍 Ülke Bilgi CLI Uygulaması
+🌍 Country Information CLI Application
 
-Bu proje, Python kullanılarak geliştirilmiş basit bir komut satırı (CLI) uygulamasıdır. Kullanıcıdan alınan ülke ismine göre REST Countries API üzerinden veri çekerek ülke bilgilerini gösterir ve aynı zamanda bu verileri yerel bir JSON dosyasına kaydeder.
+This project is a simple command-line interface (CLI) application developed using Python. It fetches country data from the REST Countries API based on the country name entered by the user and displays detailed information. It also saves the retrieved data into a local JSON file.
 
-🚀 Özellikler
-🌐 Ülke ismine göre arama yapma
-🏛️ Başkent bilgisini gösterme
-👥 Nüfus bilgisini görüntüleme
-🗣️ Resmi dilleri listeleme
-💱 Para birimi bilgisini alma
-🌍 Bölge (kıta) bilgisi
-🏳️ Bayrak görsel linki
-💾 Aranan ülkeleri countries.json dosyasına kaydetme
-🔁 Sürekli çalışan menü sistemi
-🧰 Kullanılan Teknolojiler
+🚀 Features
+
+🌐 Search countries by name
+🏛️ Display capital city
+👥 Show population data
+🗣️ List official languages
+💱 Get currency information
+🌍 Region (continent) information
+🏳️ Flag image URL
+💾 Save searched countries into countries.json
+🔁 Continuous menu system
+
+🧰 Technologies Used
 
 Python 3
-requests kütüphanesi
-json modülü
+requests library
+json module
 REST Countries API
 https://restcountries.com/
 
-📁 Proje Yapısı
+📁 Project Structure
 
 country-info-cli/
 │
@@ -28,80 +30,79 @@ country-info-cli/
 ├── countries.json
 └── README.md
 
-⚙️ Uygulama Nasıl Çalışır?
+⚙️ How It Works
 
-Kullanıcı menüden bir seçim yapar:
-1 → Ülke arama
-2 → Çıkış
-Kullanıcı ülke adını girer
+The user selects an option from the menu:
 
-API’ye istek gönderilir:
+1 → Search for a country
+2 → Exit
 
-https://restcountries.com/v3.1/name/{ülke}
+The user enters a country name.
 
-Gelen veriler işlenir:
-Başkent
-Nüfus
-Dil(ler)
-Para birimi
-Bölge
-Bayrak
-Sonuç:
-Terminalde gösterilir
-countries.json dosyasına kaydedilir
+A request is sent to the API:
 
-▶️ Kurulum ve Çalıştırma
+https://restcountries.com/v3.1/name/{country}
 
-1. Gerekli kütüphaneyi yükle
+The received data is processed:
 
+Capital
+Population
+Language(s)
+Currency
+Region
+Flag
+Result:
+Displayed in the terminal
+Saved into countries.json
+
+▶️ Installation and Usage
+
+1. Install required library
 pip install requests
-
-2. Uygulamayı çalıştır
-
+2. Run the application
 python main.py
 
-💡 Örnek Çıktı
+💡 Example Output
 
-Ülke: Turkey  
-Başkent: Ankara  
-Nüfus: 85664944  
-Dil: ['Turkish']  
-Para Birimi: TRY  
-Bölge: Asia  
-Bayrak: https://flagcdn.com/w320/tr.png  
+Country: Turkey  
+Capital: Ankara  
+Population: 85664944  
+Language: ['Turkish']  
+Currency: TRY  
+Region: Asia  
+Flag: https://flagcdn.com/w320/tr.png 
 
-💾 Veri Kaydı
+💾 Data Storage
 
-Tüm aranan ülkeler şu dosyada saklanır:
+All searched countries are stored in:
 
 countries.json
 
-Örnek veri formatı:
-
+Example data format:
 [
   {
-    "ulke adi": "Turkey",
-    "baskent": "Ankara",
-    "nufus": 85664944,
-    "dil": ["Turkish"],
-    "para birimi": "TRY",
-    "bolge": "Asia",
-    "bayrak": "https://flagcdn.com/w320/tr.png"
+    "country name": "Turkey",
+    "capital": "Ankara",
+    "population": 85664944,
+    "languages": ["Turkish"],
+    "currency": "TRY",
+    "region": "Asia",
+    "flag": "https://flagcdn.com/w320/tr.png"
   }
 ]
 
-⚠️ Notlar
+⚠️ Notes
 
-API kullanımı için API key gerekmez
-İnternet bağlantısı gereklidir
-Ülke bulunamazsa kullanıcı tekrar denemelidir
-JSON dosyası otomatik oluşturulup güncellenir
+No API key is required
+Internet connection is required
+If a country is not found, the user should try again
+JSON file is automatically created and updated
 
-👨‍💻 Geliştirici Notu
+👨‍💻 Developer Notes
 
-Bu proje şu konuları öğrenmek için hazırlanmıştır:
+This project was created to practice the following concepts:
 
-API kullanımı (requests)
-JSON veri işleme
-Dosya okuma/yazma işlemleri
-CLI uygulama mantığı
+API usage (requests)
+JSON data handling
+File read/write operations
+CLI application logic

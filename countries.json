@@ -1,13 +1,13 @@
 [
     {
-        "ulke adi": "turkiye",
-        "baskent": "Ankara",
-        "nufus": 85664944,
-        "dil": [
+        "country name": "Turkiye",
+        "capital": "Ankara",
+        "population": 85664944,
+        "language": [
             "Turkish"
         ],
-        "para birimi": "TRY",
-        "bolge": "Asia",
-        "bayrak": "https://flagcdn.com/w320/tr.png"
+        "currency": "TRY",
+        "region": "Asia",
+        "flag": "https://flagcdn.com/w320/tr.png"
     }
 ]
